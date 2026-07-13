@@ -2,9 +2,18 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <!-- GitHub Pages → Vercel redirect -->
-  <script>if(window.location.hostname==='spartan2516.github.io'){window.location.replace('https://yashpatel25-portfolio.vercel.app'+window.location.pathname+window.location.search);}</script>
+  <!-- GitHub Pages / old Vercel URL → canonical domain redirect -->
+  <script>if(window.location.hostname==='spartan2516.github.io'||window.location.hostname==='yashpatel25-portfolio.vercel.app'){window.location.replace('https://www.yashpatel.me'+window.location.pathname+window.location.search);}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicons/icon-512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="/favicons/site.webmanifest">
+  <meta name="theme-color" content="#110F0B">
 
   <!-- SEO -->
   <title>Yash Patel | Software Developer & CS Student at FIU</title>
@@ -13,22 +22,23 @@
   <meta name="author" content="Yash Patel">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="jp0eSlNp3rYob1pnEiV-3MbD0lLgsFw8BPsyZK7lSiE" />
-  <link rel="canonical" href="https://yashpatel25-portfolio.vercel.app/">
+  <link rel="canonical" href="https://www.yashpatel.me/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yashpatel25-portfolio.vercel.app/">
+  <meta property="og:site_name" content="Yash Patel">
+  <meta property="og:url" content="https://www.yashpatel.me/">
   <meta property="og:title" content="Yash Patel | Software Developer & CS Student at FIU">
   <meta property="og:description" content="Software Developer and CS student at FIU. Co-founder of Zuuke, an AI powered PC building platform. Building thoughtful software and AI products.">
-  <meta property="og:image" content="https://yashpatel25-portfolio.vercel.app/uploads/yash-patel-miami-software-developer.jpg">
+  <meta property="og:image" content="https://www.yashpatel.me/uploads/yash-patel-miami-software-developer.jpg">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://yashpatel25-portfolio.vercel.app/">
+  <meta name="twitter:url" content="https://www.yashpatel.me/">
   <meta name="twitter:title" content="Yash Patel | Software Developer">
   <meta name="twitter:description" content="Software Developer and CS student at FIU. Co-founder of Zuuke.">
-  <meta name="twitter:image" content="https://yashpatel25-portfolio.vercel.app/uploads/yash-patel-miami-software-developer.jpg">
+  <meta name="twitter:image" content="https://www.yashpatel.me/uploads/yash-patel-miami-software-developer.jpg">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -40,8 +50,8 @@
     "telephone": "(689) 266-6239",
     "jobTitle": "Software Developer",
     "description": "Software Developer and Computer Science student at Florida International University. Co-founder of Zuuke.",
-    "url": "https://yashpatel25-portfolio.vercel.app/",
-    "image": "https://yashpatel25-portfolio.vercel.app/uploads/yash-patel-miami-software-developer.jpg",
+    "url": "https://www.yashpatel.me/",
+    "image": "https://www.yashpatel.me/uploads/yash-patel-miami-software-developer.jpg",
     "sameAs": [
       "https://linkedin.com/in/yashpatel2006",
       "https://github.com/Spartan2516",
@@ -1288,6 +1298,9 @@
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   }, 100);
 </script>
+
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 
 </body>
 </html>

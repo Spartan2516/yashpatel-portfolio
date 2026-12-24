@@ -47,6 +47,29 @@ menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = f
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
 document.addEventListener('pointerdown', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 
+/* ── demo recordings ─────────────────────────────────────── */
+
+// Recordings play only while on screen and only when motion is welcome. Each one has its own button.
+const demos = $$('.demo video').map((video) => {
+  const name = $('h3', video.closest('article, li')).textContent, button = document.createElement('button');
+  const d = { video, button, visible: false, choice: null };
+  button.type = 'button';
+  const label = () => { const on = !video.paused; button.className = on ? 'pause' : 'play'; button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${name} demo`); };
+  button.addEventListener('click', () => { d.choice = video.paused; d.update(); });
+  video.addEventListener('play', label); video.addEventListener('pause', label);
+  d.update = () => {
+    const want = d.visible && !document.hidden && (d.choice ?? (root.classList.contains('motion') && !navigator.connection?.saveData));
+    if (want && video.paused) video.play().catch(() => {}); else if (!want && !video.paused) video.pause();
+  };
+  label(); video.after(button);
+  return d;
+});
+const demoWatch = new IntersectionObserver((list) => {
+  for (const e of list) { const d = demos.find((x) => x.video === e.target); d.visible = e.isIntersecting; d.update(); }
+}, { threshold: 0.3 });
+demos.forEach((d) => demoWatch.observe(d.video));
+document.addEventListener('visibilitychange', () => demos.forEach((d) => d.update()));
+
 /* ── live scene ──────────────────────────────────────────── */
 
 // How each scene sits in space: yaw/pitch at rest, how far it turns while you read, brightness, scale.
@@ -65,7 +88,7 @@ class Show {
   constructor(ctx) {
     this.ctx = ctx; this.off = new AbortController();
     this.portrait = $('#portrait'); this.repos = $$('.repos li');
-    this.reveals = $$('[data-reveal]'); this.drift = $('[data-drift]'); this.seamEls = $$('[data-seam]');
+    this.reveals = $$('[data-reveal]'); this.seamEls = $$('[data-seam]');
     this.seams = new Float32Array(8); this.pointer = { x: -999, y: -999, tx: 0, ty: 0, px: 0, py: 0, on: 0 };
     this.fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const small = innerWidth < 768, mid = innerWidth < 1100;
@@ -110,18 +133,20 @@ class Show {
     this.scene.resize(vw, vh, Math.min(devicePixelRatio || 1, this.maxDpr) * this.quality);
     this.seamBox = this.seamEls.map((el) => { const r = el.getBoundingClientRect(); return [r.top + y, r.height]; });
     this.scenes = $$('[data-scene]').map((el) => {
-      const stage = $('[data-stage]', el), pin = $('.pin', el), name = el.dataset.scene;
+      const stage = $('[data-stage]', el), pin = $('.pin', el), name = el.dataset.scene, hold = stage.closest('.more-head') || stage;
       const box = el.getBoundingClientRect(), s = stage.getBoundingClientRect(), top = box.top + y;
       const wide = stage.dataset.fit === 'width';
       const half = wide ? Math.max(s.width, 640) / 2 : s.height / 2;
-      const out = { name, stage, half, look: LOOK[name] };
-      if (pin && getComputedStyle(pin).position === 'sticky') {
+      const out = { name, stage, half, look: LOOK[name], demo: pin && $('.demo', el) };
+      const pinned = pin && getComputedStyle(pin).position === 'sticky';
+      if (pin) pin.classList.toggle('pinned', Boolean(pinned && out.demo));
+      if (pinned) {
         const p = pin.getBoundingClientRect();
         out.fixed = [s.left + s.width / 2, s.top - p.top + s.height / 2];
         out.a = top; out.b = top + box.height - vh;
       } else if (name === 'skyline') {
         out.a = Math.min(top + vh * 0.1, this.maxScroll - 2); out.b = this.maxScroll;
-      } else if (getComputedStyle(stage).position === 'sticky') {
+      } else if (getComputedStyle(hold).position === 'sticky') {
         out.a = top - vh * 0.12; out.b = top + box.height - vh * 0.85;
       } else {
         const c = s.top + y + s.height / 2;
@@ -137,7 +162,7 @@ class Show {
     const scale = s.half * s.look.scale;
     if (s.fixed) return [s.fixed[0], s.fixed[1], scale];
     const r = s.stage.getBoundingClientRect();
-    return [r.left + r.width / 2, r.top + r.height * (s.name === 'skyline' ? 0.55 : 0.5), scale];
+    return [r.left + r.width / 2, r.top + r.height * 0.5, scale];
   }
 
   look(s, local) {
@@ -172,10 +197,17 @@ class Show {
       if (this.small) dim = 1 - 0.9 * Math.pow(Math.sin(Math.PI * t), 0.6);
     } else {
       const two = states(cur) > 1, look = this.look(cur, local), place = this.place(cur);
-      t = two ? smooth(this.small ? 0 : 0.14, this.small ? 0.9 : 0.6, local) : 0;
+      t = two ? smooth(this.small ? 0 : 0.1, this.small ? 0.9 : cur.fixed ? 0.44 : 0.6, local) : 0;
       burst = 0.05;
       from = { shape: cur.name, state: 0, place, look }; to = { shape: cur.name, state: two ? 1 : 0, place, look };
       if (cur.name === 'portrait') spread = cur.fixed ? smooth(0.4, 1.05, local) : local;
+    }
+
+    // Pinned projects end on the real thing: the diagram thins out as the recording opens over it.
+    for (const s of S) if (s.demo) {
+      const v = s.fixed ? smooth(0.52, 0.68, (at - s.a) / (s.b - s.a)) : 1;
+      if (s === cur && s.fixed) dim *= 1 - 0.96 * v * (between ? 1 - smooth(0.25, 0.7, t) : 1);
+      if (s.shown !== v) { s.shown = v; this.open(s.demo, v); s.demo.classList.toggle('gone', v < 0.02); }
     }
 
     const intro = this.introStart ? smooth(0, 1300, now - this.introStart) : 0;
@@ -186,12 +218,12 @@ class Show {
 
     const vis = (name, a = 1) => (cur.name === name ? (between ? 1 - t : 1) : 0) + (between && next.name === name ? t : 0) * a;
     const plan = vis('campus');
-    const hub = this.activeHub(cur, between, local);
+    const hub = this.activeHub(cur);
     const place = [0, 1, 2].map((k) => mix(from.place[k], to.place[k], between ? smooth(0, 1, t) : 0));
 
     this.scene.render({
       time: now / 1000 % 3600, scroll: y, seams: this.seams, from, to, t, spread, intro, dim, burst, hub,
-      glow: [place[0], place[1], Math.max(place[2] * 1.5, 200)],
+      center: [place[0], place[1]],
       pointer: [p.x, p.y, p.on && this.fine ? (cur.name === 'portrait' && !between ? 3 : 14) : 0],
       field: {
         travel: at / vh * 1.5, flat: smooth(0.2, 0.9, plan), yaw: Math.sin(at / vh * 0.42) * 0.1 + p.px * 0.015,
@@ -202,12 +234,12 @@ class Show {
     this.dom(vh);
   }
 
-  activeHub(cur, between, local) {
+  activeHub(cur) {
     if (cur.name !== 'graph') { if (this.lit !== undefined) { this.repos[this.lit]?.classList.remove('on'); this.lit = undefined; } return -1; }
     let k = this.hover;
     if (k == null) {
-      if (cur.fixed) k = Math.min(3, Math.floor(local * 4));
-      else { const d = this.repos.map((li) => Math.abs(li.getBoundingClientRect().top - this.vh * 0.5)); k = d.indexOf(Math.min(...d)); }
+      const d = this.repos.map((li) => { const r = li.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - this.vh * 0.5); });
+      k = d.indexOf(Math.min(...d));
     }
     if (k !== this.lit) { this.repos.forEach((li, j) => li.classList.toggle('on', j === k)); this.lit = k; }
     return k;
@@ -219,13 +251,11 @@ class Show {
       if (r.top > vh * 1.2 || r.bottom < -vh * 0.2) continue;
       const v = clamp((vh * 1.0 - r.top) / Math.min(vh * 0.55, r.height * 0.8));
       if (el._r === v) continue;
-      el._r = v; el.style.setProperty('--r', (0.12 + 0.88 * v).toFixed(3)); el.classList.toggle('open', v >= 1);
-    }
-    if (this.drift && !this.small) {
-      const r = this.drift.parentElement.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) this.drift.style.transform = `translate3d(0, ${(clamp(r.top / vh, -1, 1) * 40).toFixed(1)}px, 0)`;
+      el._r = v; this.open(el, 0.12 + 0.88 * v);
     }
   }
+
+  open(el, v) { el.style.setProperty('--r', v.toFixed(3)); el.classList.toggle('open', v >= 1); }
 
   loop = (now) => {
     this.raf = requestAnimationFrame(this.loop);
@@ -255,7 +285,7 @@ class Show {
     this.scene?.dispose(); this.ctx.canvas.remove();
     this.portrait.style.removeProperty('--still');
     this.reveals.forEach((el) => { el._r = undefined; el.style.removeProperty('--r'); el.classList.remove('open'); });
-    if (this.drift) this.drift.style.transform = '';
+    for (const s of this.scenes || []) if (s.demo) { s.demo.style.removeProperty('--r'); s.demo.classList.remove('open', 'gone'); s.demo.closest('.pin').classList.remove('pinned'); }
     this.repos.forEach((li) => li.classList.remove('on'));
     delete root.dataset.live;
   }
@@ -282,6 +312,7 @@ function setMotion(on, remember) {
     show = new Show(window.__scene);
     show.start().catch((err) => { console.warn('Live scene unavailable, showing the static page.', err); window.__scene = null; root.classList.remove('can-motion'); setMotion(false, false); });
   }
+  demos.forEach((d) => { if (remember) d.choice = null; d.update(); });
   toggle.hidden = !window.__scene;
   toggle.setAttribute('aria-pressed', String(!on));
   updateNav();

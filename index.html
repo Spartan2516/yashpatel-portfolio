@@ -33,13 +33,14 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="512x512" href="/favicons/icon-512.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicons/icon-192.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
-  <link rel="manifest" href="/favicons/site.webmanifest">
-  <meta name="theme-color" content="#0B0D10">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicons/icon-512.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicons/icon-192.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/favicons/site.webmanifest?v=2">
+  <meta name="theme-color" content="#000000">
 
   <!-- SEO -->
   <title>Yash Patel | AI &amp; Software Engineering</title>
@@ -74,7 +75,7 @@
     "@type": "Person",
     "name": "Yash Patel",
     "email": "yash.mum25@gmail.com",
-    "description": "Computer Science student at Florida International University focused on AI and software engineering. Co-founder of Zuuke.",
+    "description": "Computer Science student at Florida International University focused on AI and software engineering. Co-developer of Zuuke, an AI PC builder.",
     "url": "https://www.yashpatel.me/",
     "image": "https://www.yashpatel.me/images/portfolio/professional-headshot.webp",
     "sameAs": [
@@ -111,7 +112,7 @@
     <nav aria-label="Chapters">
       <a href="#work">Work</a>
       <a href="#education">Education</a>
-      <a href="#open-source">Open source</a>
+      <a href="#more-projects">More projects</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="/uploads/Yash_Patel_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -124,7 +125,7 @@
   <a href="#intro" data-tone="dark"><span>Introduction</span></a>
   <a href="#work" data-tone="dark"><span>Work</span></a>
   <a href="#education" data-tone="dark"><span>Education</span></a>
-  <a href="#open-source" data-tone="dark"><span>Open source</span></a>
+  <a href="#more-projects" data-tone="dark"><span>More projects</span></a>
   <a href="#about" data-tone="dark"><span>About</span></a>
   <a href="#contact" data-tone="dark"><span>Contact</span></a>
 </nav>
@@ -142,7 +143,7 @@
           <p class="lede">I am a Computer Science student at Florida International University. I build AI-powered products and software that solve real problems.</p>
           <p class="actions">
             <a class="btn solid" href="#work">Explore my work</a>
-            <a class="btn" href="/uploads/Yash_Patel_Resume.pdf" target="_blank" rel="noopener">View résumé</a>
+            <a class="btn" href="/uploads/Yash_Patel_Resume.pdf" target="_blank" rel="noopener">View resume</a>
           </p>
         </div>
         <div class="portrait">
@@ -164,20 +165,20 @@
           <h2 id="work-title" class="chapter-title">Selected work</h2>
           <h3 id="p-zuuke">Zuuke</h3>
           <p class="value">Describe a budget and a use case, and get a PC build where every part fits.</p>
-          <p class="meta">Co-founder and lead developer</p>
+          <p class="meta">Co-developer, January 2026 to December 2026</p>
           <dl>
             <dt>Problem</dt>
-            <dd>Picking PC parts means cross-checking sockets, power draw and prices by hand, and one mistake can leave you with a machine that won't start.</dd>
+            <dd>Picking PC parts means cross-checking sockets, power draw, and prices by hand, and one mistake can leave you with a machine that won't start.</dd>
             <dt>What I built</dt>
             <dd>The backend for accounts and saved builds on Next.js, Supabase and PostgreSQL, Stripe subscriptions, and Claude API recommendations with compatibility and bottleneck checks.</dd>
             <dt>Result</dt>
-            <dd>Builds from $400 to over $5,000 in under 30 seconds, and roughly 500 to 1,000 visits a month.</dd>
+            <dd>Approximately 500 to 1,000 visits per month, with custom builds in under 30 seconds for budgets from $400 to more than $5,000.</dd>
           </dl>
           <p class="links"><a href="https://zuuke.shop" target="_blank" rel="noopener">Visit zuuke.shop</a> <a href="https://github.com/Zuuke-AI/Zuuke-AI" target="_blank" rel="noopener">Zuuke on GitHub</a></p>
         </div>
-        <figure class="stage" data-stage>
-          <img class="still" src="/images/portfolio/diagram-zuuke.webp" width="900" height="900" loading="lazy" alt="">
-          <figcaption>Conceptual diagram: parts assemble, then link by compatibility</figcaption>
+        <div class="stage" data-stage aria-hidden="true"></div>
+        <figure class="demo">
+          <video src="/images/demos/zuuke.mp4" poster="/images/demos/zuuke.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Screen recording of Zuuke: choosing a budget and a use case, then browsing example builds."></video>
         </figure>
       </div>
     </article>
@@ -187,7 +188,7 @@
         <div class="copy">
           <h3 id="p-quarry">QuarryCode</h3>
           <p class="value">Ask a GitHub repository a question and get an answer that cites its sources.</p>
-          <p class="meta">Full-stack AI project</p>
+          <p class="meta">Full-stack AI project, January 2026 to December 2026</p>
           <dl>
             <dt>Problem</dt>
             <dd>Finding your way around an unfamiliar codebase is slow, and a general chatbot can't show you where its answer came from.</dd>
@@ -198,9 +199,9 @@
           </dl>
           <p class="links"><a href="https://quary-steel.vercel.app" target="_blank" rel="noopener">Open QuarryCode</a> <a href="https://github.com/Spartan2516/quarrycode" target="_blank" rel="noopener">QuarryCode on GitHub</a></p>
         </div>
-        <figure class="stage" data-stage>
-          <img class="still" src="/images/portfolio/diagram-quarry.webp" width="900" height="900" loading="lazy" alt="">
-          <figcaption>Conceptual diagram: source files become chunks a query can reach</figcaption>
+        <div class="stage" data-stage aria-hidden="true"></div>
+        <figure class="demo">
+          <video src="/images/demos/quarry.mp4" poster="/images/demos/quarry.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Screen recording of QuarryCode: a question about authentication answered with links to files and lines."></video>
         </figure>
       </div>
     </article>
@@ -219,11 +220,11 @@
             <dt>Why it matters</dt>
             <dd>It runs locally with no API keys and no uploads, so private code stays private.</dd>
           </dl>
-          <p class="links"><a href="https://github.com/Spartan2516/SrcFold" target="_blank" rel="noopener">SrcFold on GitHub</a></p>
+          <p class="links"><a href="https://spartan2516.github.io/SrcFold/" target="_blank" rel="noopener">Open the SrcFold site</a> <a href="https://github.com/Spartan2516/SrcFold" target="_blank" rel="noopener">SrcFold on GitHub</a></p>
         </div>
-        <figure class="stage" data-stage>
-          <img class="still" src="/images/portfolio/diagram-srcfold.webp" width="900" height="900" loading="lazy" alt="">
-          <figcaption>Conceptual diagram: relevant files unfold from the tree into a fixed budget</figcaption>
+        <div class="stage" data-stage aria-hidden="true"></div>
+        <figure class="demo">
+          <video src="/images/demos/srcfold.mp4" poster="/images/demos/srcfold.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Terminal recording of SrcFold: 71 files reduced to nine that fit a 3,000-token budget."></video>
         </figure>
       </div>
     </article>
@@ -239,8 +240,8 @@
         <h2 id="edu-title">Education and experience</h2>
         <div class="entry lead">
           <h3>Florida International University</h3>
-          <p>B.S. in Computer Science, expected December 2027</p>
-          <p>Coursework in data structures and algorithms, object-oriented programming, databases and artificial intelligence.</p>
+          <p>B.S. in Computer Science, expected December 2027. GPA 3.6/4.0.</p>
+          <p>Coursework in data structures and algorithms, object-oriented programming, databases, and artificial intelligence.</p>
         </div>
         <div class="entry">
           <h3>Student Course Assistant, FIU</h3>
@@ -249,13 +250,13 @@
         </div>
         <div class="entry">
           <h3>Web Developer Intern, Girgres LLC</h3>
-          <p class="when">May 2025 to August 2025</p>
-          <p>I built and maintained production components for a tile and stone supplier's website with Next.js, TypeScript and Python, and fixed browser rendering issues and slow pages.</p>
+          <p class="when">Miami, FL, May 2025 to August 2025</p>
+          <p>I built and maintained production components for a tile and stone supplier's website with Next.js, TypeScript, and Python, and fixed browser rendering issues and slow pages.</p>
           <p class="links"><a href="https://girgres.com" target="_blank" rel="noopener">Visit girgres.com</a></p>
         </div>
         <div class="entry">
           <h3>ShellHacks INIT</h3>
-          <p class="when">September 2025</p>
+          <p class="when">Miami, FL, September 2025</p>
           <p>In a 24-hour team sprint I wrote the Python language-processing features for a campus services chatbot, and we presented the working prototype to judges.</p>
         </div>
       </div>
@@ -270,37 +271,89 @@
 
   <div class="seam to-dark" data-seam aria-hidden="true"></div>
 
-  <!-- ── Open source ──────────────────────────────────────── -->
-  <section id="open-source" class="chapter dark" data-chapter aria-labelledby="oss-title">
-    <div class="scene scene-oss" data-scene="graph">
-      <div class="pin wrap">
-        <div class="copy">
-          <h2 id="oss-title">Open source</h2>
-          <p class="value">Tools and experiments I publish so other people can read, run and question them.</p>
-          <ul class="repos">
-            <li data-hub="0">
-              <h3><a href="https://github.com/Spartan2516/OrderRift" target="_blank" rel="noopener">OrderRift</a></h3>
-              <p>Finds AI agent workflows whose outcome depends on the order of tool calls, and produces a minimal counterexample. Python and TypeScript.</p>
+  <!-- ── More projects ────────────────────────────────────── -->
+  <section id="more-projects" class="chapter dark" data-chapter aria-labelledby="more-title">
+    <div class="wrap more" data-scene="graph">
+      <div class="more-head">
+        <h2 id="more-title">More projects</h2>
+        <p class="value">Tools, sites, and experiments, each shown running.</p>
+        <div class="stage" data-stage aria-hidden="true"></div>
+      </div>
+      <div>
+        <ul class="repos">
+            <li>
+              <figure class="demo" data-reveal>
+                <video src="/images/demos/orderrift.mp4" poster="/images/demos/orderrift.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Screen recording of the OrderRift visualizer stepping through two schedules of an invoice workflow that end differently."></video>
+              </figure>
+              <h3>OrderRift</h3>
+              <p>Finds AI agent workflows whose outcome depends on the order of their tool calls, then shows two orders that disagree and the missing dependency.</p>
+              <p class="meta">Python and TypeScript</p>
+              <p class="links"><a href="https://github.com/Spartan2516/OrderRift" target="_blank" rel="noopener">OrderRift on GitHub</a></p>
             </li>
-            <li data-hub="1">
-              <h3><a href="https://github.com/Spartan2516/SeatLatch" target="_blank" rel="noopener">SeatLatch</a></h3>
-              <p>A course enrollment API that prevents double booking with PostgreSQL row locks and idempotency keys. Java and Spring Boot. <a href="https://spartan2516.github.io/SeatLatch/" target="_blank" rel="noopener">See the SeatLatch demo</a></p>
+            <li>
+              <figure class="demo" data-reveal>
+                <video src="/images/demos/seatlatch.mp4" poster="/images/demos/seatlatch.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Replay of 100 students requesting one seat: the unsafe version enrolls five, SeatLatch enrolls one."></video>
+              </figure>
+              <h3>SeatLatch</h3>
+              <p>A course enrollment API that gives the last seat to exactly one of 100 students, using PostgreSQL row locks and idempotency keys.</p>
+              <p class="meta">Java and Spring Boot</p>
+              <p class="links"><a href="https://spartan2516.github.io/SeatLatch/" target="_blank" rel="noopener">Watch the SeatLatch race</a> <a href="https://github.com/Spartan2516/SeatLatch" target="_blank" rel="noopener">SeatLatch on GitHub</a></p>
             </li>
-            <li data-hub="2">
-              <h3><a href="https://github.com/Spartan2516/ai-resume-analyzer" target="_blank" rel="noopener">AI Resume Analyzer</a></h3>
-              <p>Scores how closely a résumé matches a job description with TF-IDF and cosine similarity. Python and scikit-learn.</p>
+            <li>
+              <figure class="demo" data-reveal>
+                <video src="/images/demos/temvian.mp4" poster="/images/demos/temvian.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Screen recording of a Temvian report on a synthetic shipments dataset."></video>
+              </figure>
+              <h3>Temvian</h3>
+              <p>Finds machine learning features that used information from the future, points to the source rows that leaked, and writes a corrected dataset.</p>
+              <p class="meta">Python and DuckDB</p>
+              <p class="links"><a href="https://spartan2516.github.io/Temvian/demo/" target="_blank" rel="noopener">Explore a Temvian report</a> <a href="https://github.com/Spartan2516/Temvian" target="_blank" rel="noopener">Temvian on GitHub</a></p>
             </li>
-            <li data-hub="3">
-              <h3><a href="https://github.com/Spartan2516/girgres-website" target="_blank" rel="noopener">Girgres website</a></h3>
-              <p>The product catalog and inquiry site from my internship. Next.js and TypeScript.</p>
+            <li>
+              <figure class="demo" data-reveal>
+                <video src="/images/demos/tivorla.mp4" poster="/images/demos/tivorla.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Screen recording of a Tivorla guide highlighting each washing machine button in turn."></video>
+              </figure>
+              <h3>Tivorla</h3>
+              <p>Turns a photo of any everyday device into step-by-step instructions with the right button lit up. It works offline and never uploads your photos.</p>
+              <p class="meta">React and TypeScript</p>
+              <p class="links"><a href="https://spartan2516.github.io/tivorla/" target="_blank" rel="noopener">Open Tivorla</a> <a href="https://github.com/Spartan2516/tivorla" target="_blank" rel="noopener">Tivorla on GitHub</a></p>
             </li>
-          </ul>
-          <p class="links"><a href="https://github.com/Spartan2516" target="_blank" rel="noopener">All repositories on GitHub</a></p>
-        </div>
-        <figure class="stage" data-stage>
-          <img class="still" src="/images/portfolio/diagram-graph.webp" width="900" height="900" loading="lazy" alt="">
-          <figcaption>Illustration only, not a dependency graph</figcaption>
-        </figure>
+            <li>
+              <figure class="demo" data-reveal>
+                <pre tabindex="0" aria-label="AI Resume Analyzer run in a terminal"><b>$ python resume_analyzer.py</b>
+Resume Match Score: 38.14%
+
+<b>$ python -m unittest</b>
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.032s
+
+OK</pre>
+              </figure>
+              <h3>AI Resume Analyzer</h3>
+              <p>Scores how closely a resume matches a job description with natural language processing and cosine similarity.</p>
+              <p class="meta">Python and scikit-learn, January 2025 to December 2025</p>
+              <p class="links"><a href="https://github.com/Spartan2516/ai-resume-analyzer" target="_blank" rel="noopener">AI Resume Analyzer on GitHub</a></p>
+            </li>
+            <li>
+              <figure class="demo" data-reveal>
+                <video src="/images/demos/girgres.mp4" poster="/images/demos/girgres.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Screen recording of the Girgres website: the home page, the collections, and the quartz catalog."></video>
+              </figure>
+              <h3>Girgres website</h3>
+              <p>The product catalog and inquiry site for a tile and stone supplier, from my internship.</p>
+              <p class="meta">Next.js and TypeScript</p>
+              <p class="links"><a href="https://girgres.com" target="_blank" rel="noopener">Visit girgres.com</a> <a href="https://github.com/Spartan2516/girgres-website" target="_blank" rel="noopener">Girgres website on GitHub</a></p>
+            </li>
+            <li>
+              <figure class="demo" data-reveal>
+                <img src="/images/demos/aravalli.webp" width="1120" height="700" loading="lazy" alt="The Aravalli launch page: a globe of points with a world population counter.">
+              </figure>
+              <h3>Aravalli website</h3>
+              <p>A launch page with a globe of points and a live estimate of the world population.</p>
+              <p class="meta">Private repository</p>
+              <p class="links"><a href="https://aravalli-website.vercel.app" target="_blank" rel="noopener">Visit the Aravalli site</a></p>
+            </li>
+        </ul>
+        <p class="links"><a href="https://github.com/Spartan2516" target="_blank" rel="noopener">All repositories on GitHub</a> <a href="https://github.com/Spartan2516/yashpatel-portfolio" target="_blank" rel="noopener">Source code for this website</a></p>
       </div>
     </div>
   </section>
@@ -320,12 +373,12 @@
         <h2 id="about-title">About me</h2>
         <p class="value">I like taking an idea from a blank file to something people can use.</p>
         <p>I'm a Computer Science student at FIU with a strong pull toward AI and toward building products from scratch. Zuuke started that way, and so did QuarryCode.</p>
-        <p>Lately I've been most interested in giving language models the right context, and in checking what they do with it. That thread runs through QuarryCode, SrcFold and OrderRift.</p>
+        <p>Lately I've been most interested in giving language models the right context, and in checking what they do with it. That thread runs through QuarryCode, SrcFold, and OrderRift.</p>
         <p>I'm looking for software engineering internships and for people building something ambitious.</p>
         <span class="alias" id="skills"></span>
         <h3>What I work with</h3>
         <dl class="skills">
-          <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, C++, SQL, HTML and CSS</dd>
+          <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, C++, SQL, HTML, and CSS</dd>
           <dt>Frameworks</dt><dd>Next.js, React, Node.js, FastAPI, scikit-learn, Tailwind CSS</dd>
           <dt>AI</dt><dd>Retrieval-augmented generation, embeddings, pgvector, Claude API, NLP</dd>
           <dt>Backend</dt><dd>PostgreSQL, Supabase, REST APIs, OAuth, Stripe, Git, Vercel, Railway</dd>
@@ -338,26 +391,26 @@
 
   <!-- ── Contact ──────────────────────────────────────────── -->
   <section id="contact" class="chapter dark" data-chapter aria-labelledby="contact-title">
-    <div data-scene="skyline">
+    <div class="shore" data-scene="skyline">
+      <div class="skyline" data-stage data-fit="width" aria-hidden="true"></div>
       <div class="wrap contact">
         <div class="contact-copy">
           <h2 id="contact-title">Let's build something useful.</h2>
-          <p class="value">I'm based in Miami and open to internships, collaborations and good conversations.</p>
+          <p class="value">I'm based in Miami and open to internships, collaborations, and good conversations.</p>
           <ul class="channels">
             <li><a href="mailto:yash.mum25@gmail.com"><span>Email</span> yash.mum25@gmail.com</a></li>
             <li><a href="https://linkedin.com/in/yashpatel2006" target="_blank" rel="noopener"><span>LinkedIn</span> yashpatel2006</a></li>
             <li><a href="https://github.com/Spartan2516" target="_blank" rel="noopener"><span>GitHub</span> Spartan2516</a></li>
-            <li id="resume"><a href="/uploads/Yash_Patel_Resume.pdf" target="_blank" rel="noopener"><span>Résumé</span> Open the PDF</a></li>
+            <li id="resume"><a href="/uploads/Yash_Patel_Resume.pdf" target="_blank" rel="noopener"><span>Resume</span> Open the PDF</a></li>
           </ul>
         </div>
-        <figure class="frame miami" data-reveal data-drift>
-          <img src="/images/portfolio/miami-night-883.webp"
-               srcset="/images/portfolio/miami-night-480.webp 480w, /images/portfolio/miami-night-883.webp 883w"
-               sizes="(min-width: 960px) 40vh, 80vw" width="883" height="1782" loading="lazy"
-               alt="Yash Patel at the Miami waterfront at night with the illuminated skyline behind him.">
+        <figure class="miami">
+          <img src="/images/portfolio/miami-blended-883.webp"
+               srcset="/images/portfolio/miami-blended-560.webp 560w, /images/portfolio/miami-blended-883.webp 883w"
+               sizes="(min-width: 960px) min(44vw, 58vh), 100vw" width="883" height="1782" loading="lazy"
+               alt="Yash Patel at the Miami waterfront at night with the illuminated skyline in the background.">
         </figure>
       </div>
-      <div class="skyline" data-stage data-fit="width" aria-hidden="true"></div>
     </div>
     <footer class="wrap site-footer">
       <p>© 2026 Yash Patel</p>

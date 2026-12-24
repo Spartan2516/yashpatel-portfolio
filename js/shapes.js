@@ -1,5 +1,5 @@
 // Point targets for every scene. Each shape is a Float32Array of [x, y, z, w] per point.
-// x, y, z are in stage units (the stage spans -1..1). w packs brightness and a colour group:
+// x, y, z are in stage units (the stage spans -1..1). w packs brightness and a color group:
 //   w = brightness (0..0.99) + 2 * group.
 // Groups: 0 neutral, 1 accent, 2 warm light, 3+ open-source hub (lit when that hub is active).
 
@@ -136,7 +136,7 @@ function portrait(img, n) {
   for (let i = 0; i < gw * gh; i++) {
     lum[i] = px[i * 4 + 3] < 128 ? -1 : (0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2]) / 255;
   }
-  // The photo's face sits in a narrow mid-grey band. Stretch it so eyes, brows and mouth separate.
+  // The photo's face sits in a narrow mid-gray band. Stretch it so eyes, brows and mouth separate.
   const curve = (l) => { const t = clamp((l - 0.06) / 0.60); return t * t * (3 - 2 * t); };
   let sum = 0;
   for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
@@ -301,7 +301,7 @@ function campus(n) {
   for (let i = -5; i <= 5; i++) { const x = i * 0.255; p.push(line([x, -e - 0.02, -0.1], [x * 1.04, -e - 0.3, 0.2], 0.45)); }
   for (let j = -3; j <= 3; j++) { const y = j * 0.29; for (const s of [-1, 1]) p.push(line([s * (e + 0.02), y, -0.1], [s * (e + 0.12), y, -0.1], 0.6)); }
   for (let k = 0; k < 3; k++) p.push(line([-1.28, -e - 0.1 - k * 0.09, 0.05 * k], [1.28, -e - 0.1 - k * 0.09, 0.05 * k], 0.4));
-  // Dimension line with ticks, in the accent colour.
+  // Dimension line with ticks, in the accent color.
   p.push(line([-e, e + 0.17, 0], [e, e + 0.17, 0], 0.99, 1));
   for (let i = 0; i <= 8; i++) p.push(line([-e + i * e / 4, e + 0.14, 0], [-e + i * e / 4, e + 0.20, 0], 0.99, 1));
   p.push(dust(26, 3.6, 3, 1.4, 0.17));
@@ -312,19 +312,20 @@ function campus(n) {
 
 function graph(n) {
   const r = rng(61), p = [];
-  const hubs = [[-0.46, 0.56, 0.1], [0.5, 0.4, -0.3], [-0.34, -0.42, 0.3], [0.52, -0.52, 0.05]];
+  // One hub per entry in the project list, in the same order.
+  const hubs = [[-0.42, 0.66, 0.1], [0.36, 0.62, -0.35], [-0.66, 0.02, -0.25], [0.04, 0.08, 0.35], [0.7, 0.0, 0.05], [-0.34, -0.62, 0.2], [0.42, -0.6, -0.2]];
   hubs.forEach((h, k) => {
     const g = 3 + k;
-    p.push(ball(h, 0.1, 0.9, g, 1.6), ring(h, 0.155, 0.7, g), { ...ring(h, 0.155, 0.45, g, 'y'), w: 0.7 });
+    p.push(ball(h, 0.075, 0.9, g, 1.4), ring(h, 0.12, 0.7, g), { ...ring(h, 0.12, 0.45, g, 'y'), w: 0.6 });
     const pts = [];
-    for (let i = 0; i < 11; i++) {
-      const a = i / 11 * TAU + k, e = (r() - 0.5) * 1.6, d = 0.26 + r() * 0.26;
+    for (let i = 0; i < 9; i++) {
+      const a = i / 9 * TAU + k, e = (r() - 0.5) * 1.6, d = 0.19 + r() * 0.17;
       const q = [h[0] + Math.cos(a) * Math.cos(e) * d, h[1] + Math.sin(a) * d, h[2] + Math.sin(e) * d];
       pts.push(q); p.push(line(h, q, 0.42, g), ball(q, 0.014 + r() * 0.016, 0.85, g, 1.3));
     }
-    for (let i = 0; i < 11; i += 2) p.push(line(pts[i], pts[(i + 1) % 11], 0.3, g));
+    for (let i = 0; i < 9; i += 2) p.push(line(pts[i], pts[(i + 1) % 9], 0.3, g));
   });
-  for (const [a, b] of [[0, 1], [0, 2], [1, 3], [2, 3], [1, 2]]) {
+  for (const [a, b] of [[0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [2, 3], [3, 4], [2, 5], [3, 5], [3, 6], [4, 6], [5, 6]]) {
     const A = hubs[a], B = hubs[b], arc = [];
     for (let i = 0; i <= 20; i++) { const t = i / 20, q = lerp3(A, B, t), s = Math.sin(t * Math.PI) * 0.12; arc.push([q[0], q[1] + s, q[2] + s]); }
     p.push(path(arc, 0.5));

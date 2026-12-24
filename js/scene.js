@@ -32,20 +32,14 @@ float tone(vec2 frag) {
   }
   return t;
 }
-const vec3 INK = vec3(0.043, 0.051, 0.063), PAPER = vec3(0.953, 0.953, 0.937);
+const vec3 INK = vec3(0.0), PAPER = vec3(0.953, 0.953, 0.937);
 `;
 
 const BG_VS = `${HEAD}
 void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
 const BG_FS = `${HEAD}${TONE}
-uniform vec3 uGlow;      // x, y in CSS pixels, radius
 out vec4 o;
-void main() {
-  vec2 f = gl_FragCoord.xy / uDpr;
-  float g = exp(-pow(distance(f, vec2(uGlow.x, uView.y - uGlow.y)) / uGlow.z, 2.0) * 2.2);
-  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) / 255.0;
-  o = vec4(mix(INK + vec3(0.050, 0.062, 0.074) * g, PAPER, tone(f)) + n, 1.0);
-}`;
+void main() { o = vec4(mix(INK, PAPER, tone(gl_FragCoord.xy / uDpr)), 1.0); }`;
 
 const FIELD_VS = `${HEAD}
 layout(location = 0) in vec2 aP;
@@ -70,7 +64,8 @@ void main() {
 const FIELD_FS = `${HEAD}${TONE}
 in float vH; in vec2 vG; in float vFade;
 uniform float uFlat, uAlpha;
-uniform vec3 uGlow, uHole; // uHole: half-width, half-height, strength of the gap behind the portrait
+uniform vec2 uCenter;     // where the current shape sits, CSS pixels
+uniform vec3 uHole;       // half-width, half-height, strength of the gap behind the portrait
 uniform vec2 uCopy;       // how much to quiet the left and right halves, where text sits
 out vec4 o;
 float iso(float v, float w) { float d = abs(fract(v - 0.5) - 0.5) / max(fwidth(v), 1e-4); return 1.0 - smoothstep(w, w + 1.1, d); }
@@ -84,7 +79,7 @@ void main() {
   float a = mix(topo, grid * 0.75, uFlat) * vFade * uAlpha;
   float x = gl_FragCoord.x / uDpr / uView.x;
   a *= mix(1.0, 0.16, max(uCopy.x * smoothstep(0.58, 0.38, x), uCopy.y * smoothstep(0.42, 0.55, x)));
-  vec2 k = (vec2(gl_FragCoord.x / uDpr, uView.y - gl_FragCoord.y / uDpr) - uGlow.xy) / uHole.xy;
+  vec2 k = (vec2(gl_FragCoord.x / uDpr, uView.y - gl_FragCoord.y / uDpr) - uCenter) / uHole.xy;
   a *= 1.0 - uHole.z * smoothstep(1.15, 0.7, length(k * k));
   float t = tone(gl_FragCoord.xy / uDpr);
   o = vec4(mix(vec3(0.75, 0.86, 0.92), vec3(0.10, 0.18, 0.22), t) * a, a);
@@ -94,7 +89,7 @@ const POINTS_VS = `${HEAD}
 layout(location = 0) in vec4 aA;
 layout(location = 1) in vec4 aB;
 layout(location = 2) in vec4 aS;
-uniform vec3 uFrom, uTo;          // centre x, y and half-size in CSS pixels
+uniform vec3 uFrom, uTo;          // center x, y and half-size in CSS pixels
 uniform vec4 uRotA, uRotB;        // yaw, pitch, point size, brightness
 uniform float uT, uSpread, uIntro, uBurst, uHub, uDim;
 uniform vec3 uPointer;            // x, y in CSS pixels, strength
@@ -242,7 +237,6 @@ export class Scene {
 
     let u = this.use(this.bg, f);
     gl.disable(gl.BLEND); gl.bindVertexArray(this.empty);
-    gl.uniform3f(u.uGlow, ...f.glow);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.BLEND);
 
@@ -250,7 +244,7 @@ export class Scene {
       u = this.use(this.field, f);
       gl.uniform1f(u.uTravel, f.field.travel); gl.uniform1f(u.uFlat, f.field.flat); gl.uniform1f(u.uYaw, f.field.yaw);
       gl.uniform1f(u.uLift, f.field.lift); gl.uniform1f(u.uAlpha, f.field.alpha); gl.uniform2f(u.uCopy, ...f.field.copy);
-      gl.uniform3f(u.uGlow, ...f.glow); gl.uniform3f(u.uHole, ...f.field.hole);
+      gl.uniform2f(u.uCenter, ...f.center); gl.uniform3f(u.uHole, ...f.field.hole);
       gl.bindVertexArray(this.fieldVao);
       gl.drawElements(gl.TRIANGLES, this.fieldCount, gl.UNSIGNED_SHORT, 0);
     }

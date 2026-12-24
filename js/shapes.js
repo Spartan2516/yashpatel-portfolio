@@ -308,7 +308,7 @@ function campus(n) {
   return sample(p, n, 53);
 }
 
-/* ── Open source: one hub per project in an open graph ───── ────────────── */
+/* ── Open source: one hub per project in an open graph ── */
 
 function graph(n) {
   const r = rng(61), p = [];

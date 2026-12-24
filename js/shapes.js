@@ -308,12 +308,12 @@ function campus(n) {
   return sample(p, n, 53);
 }
 
-/* ── Open source: four hubs in an open graph ─────────────── */
+/* ── Open source: one hub per project in an open graph ───── ────────────── */
 
 function graph(n) {
   const r = rng(61), p = [];
   // One hub per entry in the project list, in the same order.
-  const hubs = [[-0.42, 0.62, 0.1], [0.42, 0.6, -0.3], [-0.62, -0.02, -0.2], [0.24, 0.02, 0.35], [-0.24, -0.62, 0.2], [0.56, -0.56, -0.15]];
+  const hubs = [[-0.42, 0.62, 0.1], [0.42, 0.6, -0.3], [-0.62, -0.02, -0.2], [0.1, 0.02, 0.35], [0.78, 0.04, -0.1], [-0.24, -0.62, 0.2], [0.56, -0.56, -0.15]];
   hubs.forEach((h, k) => {
     const g = 3 + k;
     p.push(ball(h, 0.075, 0.9, g, 1.4), ring(h, 0.12, 0.7, g), { ...ring(h, 0.12, 0.45, g, 'y'), w: 0.6 });
@@ -325,7 +325,7 @@ function graph(n) {
     }
     for (let i = 0; i < 9; i += 2) p.push(line(pts[i], pts[(i + 1) % 9], 0.3, g));
   });
-  for (const [a, b] of [[0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [2, 4], [3, 4], [3, 5], [4, 5]]) {
+  for (const [a, b] of [[0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [2, 3], [3, 4], [2, 5], [3, 5], [3, 6], [4, 6], [5, 6]]) {
     const A = hubs[a], B = hubs[b], arc = [];
     for (let i = 0; i <= 20; i++) { const t = i / 20, q = lerp3(A, B, t), s = Math.sin(t * Math.PI) * 0.12; arc.push([q[0], q[1] + s, q[2] + s]); }
     p.push(path(arc, 0.5));

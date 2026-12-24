@@ -11,6 +11,7 @@ Personal portfolio of Yash Patel, a Computer Science student at Florida Internat
 | [Zuuke](https://zuuke.shop) | AI PC builder with compatibility checks |
 | [QuarryCode](https://github.com/Spartan2516/quarrycode) | Repository-aware RAG with cited answers |
 | [SrcFold](https://github.com/Spartan2516/SrcFold) | Local CLI that fits relevant code into a token budget |
+| [Heliovyn](https://github.com/Spartan2516/heliovyn) | Sunlight simulator and furniture placement planner |
 | [OrderRift](https://github.com/Spartan2516/OrderRift) | Order-dependence testing for AI agent workflows |
 | [SeatLatch](https://github.com/Spartan2516/SeatLatch) | Course enrollment API without double booking |
 | [Temvian](https://github.com/Spartan2516/Temvian) | Finds machine learning features that used future information |

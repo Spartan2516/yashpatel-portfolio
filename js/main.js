@@ -228,7 +228,7 @@ class Show {
       field: {
         travel: at / vh * 1.5, flat: smooth(0.2, 0.9, plan), yaw: Math.sin(at / vh * 0.42) * 0.1 + p.px * 0.015,
         hole: [this.scenes[0].half * 0.72, this.scenes[0].half * 1.05, cur.name === 'portrait' ? (between ? 0 : 1 - spread) : 0],
-        copy: this.small ? [0.4, 0.4] : [1 - vis('contours'), vis('contours')], lift: p.py * 0.05, alpha: (this.small ? 0.3 : 0.5) * (1 - 0.55 * plan) * (1 - 0.6 * vis('contours')) * (1 - 0.75 * vis('skyline')),
+        copy: this.small ? [0.4, 0.4] : [1 - vis('contours'), vis('contours') + vis('graph')], lift: p.py * 0.05, alpha: (this.small ? 0.3 : 0.5) * (1 - 0.55 * plan) * (1 - 0.6 * vis('contours')) * (1 - 0.75 * vis('skyline')),
       },
     });
     this.dom(vh);

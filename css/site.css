@@ -96,8 +96,7 @@ h3 { font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -.015
 .lede { margin-top: 14px; max-width: 44ch; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
-/* ── selected work ── */
-.chapter-title { margin-bottom: 28px; }
+/* ── work ── */
 .project .pin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 48px 88px; }
 .stage { position: relative; aspect-ratio: 1; width: min(100%, 520px); margin-inline: auto; order: -1; }
 html:not(.motion) .stage { display: none; }
@@ -113,7 +112,7 @@ html:not(.motion) .stage { display: none; }
 .demo button::before { content: ''; position: absolute; inset: 14px; background: currentColor; }
 .demo .play::before { left: 16px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .demo .pause::before { clip-path: polygon(6% 0, 38% 0, 38% 100%, 62% 100%, 62% 0, 94% 0, 94% 100%, 6% 100%); }
-.project h3 { font-size: clamp(40px, 5.2vw, 84px); font-weight: 780; letter-spacing: -.05em; line-height: .98; }
+.project h2 { font-size: clamp(40px, 5.2vw, 84px); font-weight: 780; letter-spacing: -.05em; line-height: .98; }
 .project .value { margin-top: 18px; max-width: 30ch; font-weight: 600; }
 .project .meta { margin-top: 14px; }
 .project dl { margin-top: 24px; display: grid; gap: 4px; max-width: 54ch; }
@@ -197,7 +196,6 @@ html:not(.motion) .stage { display: none; }
 
 /* ── wide layout ── */
 @media (min-width: 960px) {
-  .chapter-title { font-size: 26px; letter-spacing: -.025em; margin-bottom: 18px; }
   .rail { display: block; }
   .scene-intro .pin { display: grid; grid-template-columns: 42fr 58fr; align-items: center; }
   .intro-copy { padding-bottom: 4vh; z-index: 1; }
@@ -236,14 +234,13 @@ html:not(.motion) .stage { display: none; }
 @media (min-width: 960px) and (max-height: 859px) {
   .project dl { font-size: 15.5px; margin-top: 16px; }
   .project dt { margin-top: 6px; }
-  .project h3 { font-size: clamp(38px, 4.6vw, 64px); }
+  .project h2 { font-size: clamp(38px, 4.6vw, 64px); }
   .project .links { margin-top: 10px; }
 }
 @media (min-width: 1200px) and (max-height: 739px) {
   .project .pin { font-size: 15px; line-height: 1.45; }
   .motion .project .pin { padding-block: var(--header) 8px; }
-  .chapter-title { font-size: 20px; margin-bottom: 8px; }
-  .project h3 { font-size: 40px; }
+  .project h2 { font-size: 40px; }
   .project .value { margin-top: 8px; font-size: 18px; max-width: 44ch; }
   .project .meta { margin-top: 6px; }
   .project dl { font-size: 15px; margin-top: 8px; gap: 0; max-width: 60ch; }

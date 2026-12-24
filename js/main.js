@@ -51,7 +51,7 @@ document.addEventListener('pointerdown', (e) => { if (menu.open && !menu.contain
 
 // Recordings play only while on screen and only when motion is welcome. Each one has its own button.
 const demos = $$('.demo video').map((video) => {
-  const name = $('h3', video.closest('article, li')).textContent, button = document.createElement('button');
+  const name = $('h2, h3', video.closest('article, li')).textContent, button = document.createElement('button');
   const d = { video, button, visible: false, choice: null };
   button.type = 'button';
   const label = () => { const on = !video.paused; button.className = on ? 'pause' : 'play'; button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${name} demo`); };

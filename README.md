@@ -8,6 +8,7 @@ Personal portfolio of Yash Patel, a Computer Science student at Florida Internat
 
 | Project | Focus |
 | --- | --- |
+| [OrderRift](https://github.com/Spartan2516/OrderRift) | Deterministic schedule exploration and concurrency testing for AI agent workflows |
 | [QuarryCode](https://github.com/Spartan2516/quarrycode) | Repository-aware RAG, Python and TypeScript |
 | [Zuuke](https://zuuke.shop) | AI-powered custom PC recommendations |
 | [Girgres](https://github.com/Spartan2516/girgres-website) | Next.js product catalog and inquiry workflow |

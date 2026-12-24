@@ -8,14 +8,26 @@ Personal portfolio of Yash Patel, a Computer Science student at Florida Internat
 
 | Project | Focus |
 | --- | --- |
-| [QuarryCode](https://github.com/Spartan2516/quarrycode) | Repository-aware RAG, Python and TypeScript |
-| [Zuuke](https://zuuke.shop) | AI-powered custom PC recommendations |
-| [Girgres](https://github.com/Spartan2516/girgres-website) | Next.js product catalog and inquiry workflow |
-| [AI Resume Analyzer](https://github.com/Spartan2516/ai-resume-analyzer) | Text similarity and NLP |
+| [Zuuke](https://zuuke.shop) | AI PC builder with compatibility checks |
+| [QuarryCode](https://github.com/Spartan2516/quarrycode) | Repository-aware RAG with cited answers |
+| [SrcFold](https://github.com/Spartan2516/SrcFold) | Local CLI that fits relevant code into a token budget |
+| [OrderRift](https://github.com/Spartan2516/OrderRift) | Order-dependence testing for AI agent workflows |
+| [SeatLatch](https://github.com/Spartan2516/SeatLatch) | Course enrollment API without double booking |
+| [Temvian](https://github.com/Spartan2516/Temvian) | Finds machine learning features that used future information |
+| [Tivorla](https://github.com/Spartan2516/tivorla) | Step-by-step guides made from a photo of a device |
+| [AI Resume Analyzer](https://github.com/Spartan2516/ai-resume-analyzer) | Resume and job description similarity |
+| [Girgres website](https://github.com/Spartan2516/girgres-website) | Product catalog and inquiry site |
 
 ## Implementation
 
-The website uses HTML, CSS and JavaScript without a build framework. It includes experience, project showcases, technical skills, resume and contact sections, as well as responsive layouts, search metadata, structured data, social preview tags and a sitemap.
+Plain HTML, CSS, and JavaScript modules. No framework, build step, or runtime dependencies.
+
+The page is complete semantic HTML first. When WebGL2 is available and the visitor hasn't asked for reduced motion, a single canvas behind the page draws one point cloud that starts as the portrait and reshapes itself for each chapter as you scroll. Otherwise the same page shows the photographs and demo recordings without animation.
+
+- **Edit content:** everything readable is in `index.html`. The animation code never repeats it.
+- **Add a scene:** write a point builder in `js/shapes.js`, add its framing to `LOOK` in `js/main.js`, and put `data-scene="name"` on a section with a `data-stage` element inside. The stage's box sets where the shape appears.
+- **Add a project:** copy an `<li>` in the `More projects` list, put its recording (`.mp4`) and poster (`.webp`), 1120 by 700, in `images/demos/`, and add a matching hub in `graph()` in `js/shapes.js`.
+- **Motion preference:** the footer button overrides the system setting and is remembered.
 
 ## Run locally
 
@@ -27,8 +39,13 @@ Open http://localhost:8000. The production domain is configured in canonical met
 
 ## Repository layout
 
-- `index.html` — page structure, styling and interactive behavior
-- `uploads/` — public project media and resume
-- `favicons/` — site icons and manifest
-- `robots.txt` and `sitemap.xml` — search discovery
-- `404.html` — not-found page
+- `index.html`: page structure, content, and metadata
+- `css/site.css`: styling for the live and static versions
+- `js/main.js`: navigation and the scroll controller
+- `js/scene.js`: WebGL2 renderer and shaders
+- `js/shapes.js`: point targets for each scene, including portrait sampling
+- `images/portfolio/`: photographs and the link-preview card
+- `images/demos/`: a recording and poster image for each project
+- `fonts/`: self-hosted Manrope and IBM Plex Mono (SIL Open Font License)
+- `uploads/`: resume and earlier media
+- `favicons/`, `robots.txt`, `sitemap.xml`, `404.html`: icons, search discovery, and redirects
